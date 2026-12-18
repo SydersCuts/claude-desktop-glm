@@ -1,7 +1,5 @@
 # claude-desktop-glm
 
-English · [Português](README.pt-BR.md) · [Español](README.es.md)
-
 Run Z.ai's GLM models inside the Claude desktop app on macOS, switch back to your Claude account with one click, and keep working on the same thing when you do.
 
 The Claude app already has a third-party mode that can talk to any Anthropic-compatible gateway. This project sets it up for Z.ai and adds what the app is missing:
