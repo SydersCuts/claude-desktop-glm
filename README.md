@@ -13,6 +13,11 @@ The Claude app already has a third-party mode that can talk to any Anthropic-com
 
 There is no proxy or background process, and the code uses only the Python standard library.
 
+<p>
+  <img src="docs/setup.png" width="420" alt="GLM Setup after a successful test">
+  <img src="docs/switch.png" width="420" alt="Claude-GLM Switch asking to change modes">
+</p>
+
 ## Requirements
 
 - macOS and the Claude desktop app, in a version with third-party inference (Developer → Configure Third-Party Inference)
