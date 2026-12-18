@@ -1,5 +1,7 @@
 # claude-desktop-glm
 
+[![tests](https://github.com/SydersCuts/claude-desktop-glm/actions/workflows/tests.yml/badge.svg)](https://github.com/SydersCuts/claude-desktop-glm/actions/workflows/tests.yml)
+
 Run Z.ai's GLM models inside the Claude desktop app on macOS, switch back to your Claude account with one click, and keep working on the same thing when you do.
 
 The Claude app already has a third-party mode that can talk to any Anthropic-compatible gateway. This project sets it up for Z.ai and adds what the app is missing:
@@ -54,6 +56,27 @@ The app stores its mode in `~/Library/Application Support/Claude-3p/claude_deskt
 The app refuses model IDs that look like another vendor's, including anything with `glm` in it. Z.ai's endpoint accepts Claude model IDs and answers with GLM, so the entry lists `claude-opus-5-5`, `claude-sonnet-5-5` and `claude-haiku-5-5` under GLM labels. Z.ai decides which GLM model answers.
 
 For the same reason, the handoff hook can't tell the modes apart by model name. It reads the `entrypoint` field the app writes on each transcript line (`claude-desktop-3p` in third-party mode) and falls back to the format of the message ID.
+
+### If the app stops accepting these model names
+
+A future app version may only accept newer Claude IDs. Z.ai answers with GLM whatever Claude ID it receives, so swapping the names is enough. Add an `app_models` list to `~/.config/claude-desktop-glm/config.json`, using the IDs your app's model picker shows in Claude mode:
+
+```json
+{
+  "model": "glm-5.1",
+  "app_models": [
+    {"name": "<new opus id>", "labelOverride": "GLM (Z.ai)", "anthropicFamilyTier": "opus", "isFamilyDefault": true},
+    {"name": "<new sonnet id>", "labelOverride": "GLM (Z.ai) medium", "anthropicFamilyTier": "sonnet", "isFamilyDefault": true},
+    {"name": "<new haiku id>", "labelOverride": "GLM (Z.ai) fast", "anthropicFamilyTier": "haiku", "isFamilyDefault": true}
+  ]
+}
+```
+
+Then write the entry again and switch modes:
+
+```bash
+python3 ~/.local/share/claude-desktop-glm/src/glmctl.py apply
+```
 
 ## Limitations
 

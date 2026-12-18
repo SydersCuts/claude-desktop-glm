@@ -126,6 +126,13 @@ class Apply(Sandbox):
         labels = [m["labelOverride"] for m in self.read(self.library(meta["appliedId"] + ".json"))["inferenceModels"]]
         self.assertEqual(labels[2], "GLM (Z.ai) rápido")
 
+    def test_custom_model_names(self):
+        custom = [{"name": "claude-new-id", "labelOverride": "GLM", "anthropicFamilyTier": "opus"}]
+        self.write(self.path(".config", "claude-desktop-glm", "config.json"), {"app_models": custom})
+        self.run_py("glmctl.py", "apply")
+        meta = self.read(self.library("_meta.json"))
+        self.assertEqual(self.read(self.library(meta["appliedId"] + ".json"))["inferenceModels"], custom)
+
 
 class Install(Sandbox):
     def test_hook_on_off_keeps_other_hooks(self):
